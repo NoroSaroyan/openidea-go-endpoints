@@ -1,0 +1,38 @@
+# First pattern | second pattern | example request for a conflict, or -
+GET /users/{id}|GET /users/{name}|GET /users/value
+GET /users/{id}|GET /users/me|-
+GET /users/{id}|POST /users/{id}|-
+GET /users/{id}|HEAD /users/{id}|-
+GET /users/me|HEAD /users/{id}|HEAD /users/me
+GET /users/me|/users/{id}|-
+GET /users/{id}|/users/me|GET /users/me
+GET /users/{id}|GET /{kind}/me|GET /users/me
+GET /users/{id}|GET /{kind}/me/edit|-
+GET /users/{id}|GET /{kind}/me/|-
+/users/|/{kind}/me|GET /users/me
+GET /a/|GET /a/{rest...}|GET /a/value
+/a/|/a/{$}|-
+/a/{$}|/a/{id}|-
+/a/{$}|/a/{$}|GET /a/
+/a/|/a|-
+/a/{rest...}|/a/{value}|-
+/|/a/|-
+GET /|/a/|GET /a/value
+GET /a/{id}/b|GET /a/b/{id}|GET /a/b/b
+GET /a/{id}/b|GET /a/b/{id}/c|-
+GET /a/{id}/b|GET /a/b/{tail...}|GET /a/b/b
+GET /a/{item}/|GET /a/{name}/{tail...}|GET /a/value/value
+GET /a/{item}/|GET /a/{name}/info|-
+GET /a/%62|GET /a/b|GET /a/b
+GET /a/%2F|GET /a/{$}|GET /a/
+GET /a/{id}|GET /a/%2F|-
+GET /a/{id}/c|GET /a/%2F/{path}|-
+GET /a/%2F/b|GET /a/%2F/b|GET /a/%2F/b
+GET /a/%2e|GET /a/%2E|GET /a/%2E
+GET /a/%2e%2e|GET /a/%2e%2e|GET /a/%2E%2E
+GET /a/b%2Fc|GET /a/b/c|-
+GET /a/b%2Fc|GET /a/b%2fc|GET /a/b%2Fc
+GET /a/%7Bgo%7D|GET /a/{id}|-
+GET api.example.test/{kind}/me|GET /users/{id}|-
+GET a.example.test/{kind}/me|GET b.example.test/users/{id}|-
+GET api.example.test/{kind}/me|GET api.example.test/users/{id}|GET http://api.example.test/users/me

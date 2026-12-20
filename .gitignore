@@ -1,0 +1,5 @@
+/target/
+/dist/
+/LOCAL-HANDOFF.md
+/.openidea/
+.DS_Store

@@ -1,0 +1,52 @@
+name: Verify Go Endpoints
+on:
+  pull_request:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      OPENIDEA_SOURCE: ${{ github.workspace }}/target/host-sdk
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: l0ng-ai/openidea
+          ref: 2ecabf4af72cdefcf5dbc08b31f436fc262ad26e
+          path: target/host-sdk
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.26.3'
+          cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.21.0
+      - name: Prepare the OpenIDEA host and frontend
+        working-directory: target/host-sdk
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal --component clippy,rustfmt --target wasm32-wasip2
+          rustup toolchain install 1.98.0 --profile minimal
+          cargo +1.98.0 build --locked -p ide-host --bin openidea-plugin
+          pnpm install --frozen-lockfile
+      - name: Install browser test dependencies
+        run: npm install --ignore-scripts --prefix target/ui playwright-core@1.66.1 axe-core@4.14.0
+      - name: Check routing, package, IDE integration and sidebar accessibility
+        env:
+          RUSTUP_TOOLCHAIN: 1.95.0
+          NODE_PATH: ${{ github.workspace }}/target/ui/node_modules
+          GO_ENDPOINTS_UI: '1'
+          GO_ENDPOINTS_AXE: '1'
+        run: sh tests/verify.sh

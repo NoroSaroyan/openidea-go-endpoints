@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go Endpoints</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sidebar.js"></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Find endpoints">
+      <button data-mode="list" aria-pressed="true" title="Browse all routes">Routes</button>
+      <button data-mode="request" aria-pressed="false" title="Match an HTTP method and URL">Request</button>
+      <button data-mode="code" aria-pressed="false" title="Find routes by handler, middleware, call or file">Code</button>
+      <button data-mode="conflicts" aria-pressed="false" title="Check for repeated and conflicting routes">Conflicts</button>
+      <button id="refresh" title="Refresh endpoints" aria-label="Refresh endpoints">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 6A5.7 5.7 0 1 0 13 11M13.5 2v4h-4"/></svg>
+      </button>
+    </nav>
+    <div id="search" role="search">
+      <label class="field">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.7"/><path d="m10.5 10.5 3.6 3.6"/></svg>
+        <input id="query" type="search" aria-label="Filter routes" placeholder="Filter paths or handlers" autocomplete="off" spellcheck="false" autocapitalize="off">
+      </label>
+      <select id="method" aria-label="Registered method"><option value="">All methods</option></select>
+      <button id="find" hidden>Find</button>
+    </div>
+    <div id="grouping" hidden>
+      <label for="groupBy">Group by</label>
+      <select id="groupBy">
+        <option value="">None</option>
+        <option value="version">API version</option>
+        <option value="handler">Handler</option>
+        <option value="package">Package</option>
+        <option value="path">Path</option>
+        <option value="method">Method</option>
+        <option value="framework">Framework</option>
+        <option value="file">Registration file</option>
+      </select>
+      <button id="fold" hidden>Expand all</button>
+    </div>
+    <div id="selection" hidden>
+      <span></span><button id="reset">Show all</button>
+    </div>
+    <div id="notice" role="status" hidden></div>
+  </header>
+  <main aria-label="Endpoint results">
+    <details id="coverage" hidden>
+      <summary>Partial results · See what was skipped</summary>
+      <div></div>
+    </details>
+    <div id="empty">Looking for Go routes…</div>
+    <ul id="results"></ul>
+    <button id="more" hidden>Show more routes</button>
+  </main>
+  <footer>
+    <span id="count" role="status"></span>
+    <span id="hint"></span>
+  </footer>
+  <template id="route">
+    <li>
+      <div class="summary">
+        <button class="toggle" aria-expanded="false">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>
+        </button>
+        <button class="primary">
+          <span class="method"></span>
+          <span class="path"></span>
+        </button>
+        <div class="meta">
+          <button class="handler"></button>
+          <button class="source"></button>
+        </div>
+        <button class="via" hidden></button>
+      </div>
+      <div class="details" hidden></div>
+    </li>
+  </template>
+</body>
+</html>

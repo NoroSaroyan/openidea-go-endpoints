@@ -1,0 +1,137 @@
+id = "norosaroyan.go-endpoints"
+name = "Go Endpoints"
+version = "0.1.4"
+description = "Browse Go endpoints in the right sidebar. Group by API version or handler, find routes from the editor and jump to related code."
+description-file = "docs/overview.md"
+change-notes-file = "CHANGELOG.md"
+authors = ["NoroSaroyan"]
+homepage = "https://github.com/NoroSaroyan/openidea-go-endpoints"
+license = "MIT"
+categories = ["languages", "tools"]
+icon = "icon.svg"
+engines.openidea = "^1.24"
+wasm = "dist/plugin.wasm"
+activation = ["on-view:routes"]
+
+[capabilities]
+required = ["project.read"]
+optional = ["editor.read"]
+
+[capabilities.reasons]
+"project.read" = "Read Go source and go.mod to find HTTP routes and open their registrations and handlers. All analysis stays local."
+"editor.read" = "Offer Show Endpoint Details on Go registrations and look up routes from your caret or selection. You can also search in the sidebar."
+
+[[contributes.endpoints]]
+files = ["**/*.go", "**/go.mod"]
+
+[[contributes.providers]]
+kinds = ["hover-actions"]
+languages = ["go"]
+
+[[contributes.views]]
+id = "routes"
+title = "Go Endpoints"
+location = "right"
+icon = "routes.svg"
+web = "web/index.html"
+
+[[contributes.commands]]
+id = "show"
+title = "Go Endpoints"
+icon = "routes.svg"
+
+[[contributes.commands]]
+id = "inspect"
+title = "Show Endpoint Details"
+hidden = true
+
+[[contributes.commands]]
+id = "related"
+title = "Go to Related Endpoint"
+category = "Go Endpoints"
+icon = "routes.svg"
+when = "editorLangId == go"
+
+[[contributes.commands]]
+id = "selection"
+title = "Find Endpoints for Selection"
+category = "Go Endpoints"
+icon = "routes.svg"
+when = "editorLangId == go && editorHasSelection"
+
+[[contributes.commands]]
+id = "file"
+title = "Find Endpoints for File"
+category = "Go Endpoints"
+icon = "routes.svg"
+
+[[contributes.commands]]
+id = "folder"
+title = "Find Endpoints in Folder"
+category = "Go Endpoints"
+icon = "routes.svg"
+
+[[contributes.menus]]
+menu = "tools"
+command = "show"
+
+[[contributes.menus]]
+menu = "mainToolbar"
+command = "show"
+when = "workspaceContains:go.mod || workspaceContains:go.work || editorLangId == go"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "show"
+when = "editorLangId == go"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "related"
+when = "editorLangId == go"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "selection"
+when = "editorLangId == go && editorHasSelection"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "file"
+when = "editorLangId == go && !editorHasSelection"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "file"
+when = "resourceExtname == .go && resourceSelectionCount == 1"
+
+[[contributes.menus]]
+menu = "editorTab.context"
+command = "file"
+when = "resourceExtname == .go && resourceSelectionCount == 1"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "folder"
+when = "resourceIsDir && resourceSelectionCount == 1 && (workspaceContains:go.mod || workspaceContains:go.work || editorLangId == go)"
+
+[[contributes.keymaps]]
+command = "show"
+key = "Ctrl+Alt+G"
+mac = "Ctrl+Meta+E"
+
+[[contributes.commands]]
+id = "find"
+title = "Go Endpoints: Find by Request…"
+
+[[contributes.commands]]
+id = "browse"
+title = "Go Endpoints: Browse Routes…"
+
+[[contributes.commands]]
+id = "code"
+title = "Go Endpoints: Find by Handler or Call…"
+
+[[contributes.commands]]
+id = "conflicts"
+title = "Go Endpoints: Find Route Conflicts…"
